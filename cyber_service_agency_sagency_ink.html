@@ -1,0 +1,1626 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cyber Service Agency | sagency.ink — Chetouane, Tlemcen</title>
+  <meta name="description" content="Cyber Service Agency (sagency.ink) à Chetouane, Tlemcen : impression, documents académiques, e-services, design graphique, maintenance PC & smartphone, solutions web, formation et abonnements Gemini, Claude & Canva." />
+
+  <!-- Google Fonts: Montserrat (Headings), Work Sans (Body), Cairo (Arabic RTL) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800&family=Montserrat:wght@600;700;800&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    /* Configure official Track A Cyber Service Agency design tokens */
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            charcoal: {
+              DEFAULT: '#2B2D2F',
+              dark: '#1F2123',
+              light: '#3A3D40'
+            },
+            brandOrange: {
+              DEFAULT: '#F37021',
+              hover: '#D95E14',
+              soft: '#FFF1E8'
+            },
+            offWhite: {
+              DEFAULT: '#F5F3EE',
+              border: '#E5DFD5'
+            }
+          },
+          fontFamily: {
+            heading: ['Montserrat', 'sans-serif'],
+            body: ['Work Sans', 'sans-serif'],
+            arabic: ['Cairo', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Base typography switching between LTR (Montserrat/Work Sans) and Arabic RTL (Cairo) */
+    body {
+      font-family: 'Work Sans', sans-serif;
+      background-color: #F5F3EE;
+      color: #2B2D2F;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    html[dir="rtl"] body,
+    html[dir="rtl"] h1,
+    html[dir="rtl"] h2,
+    html[dir="rtl"] h3,
+    html[dir="rtl"] h4,
+    html[dir="rtl"] .font-display {
+      font-family: 'Cairo', sans-serif;
+    }
+
+    /* Subtle architectural grid texture for charcoal sections */
+    .bg-tech-grid {
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+      background-size: 36px 36px;
+    }
+
+    /* Smooth card elevation on hover */
+    .service-card {
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .service-card:hover {
+      transform: translateY(-3px);
+      border-color: #F37021;
+      box-shadow: 0 12px 28px -12px rgba(43, 45, 47, 0.16);
+    }
+
+    /* Toast notification animation */
+    #toast {
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-brandOrange selection:text-white">
+
+  <!-- ==================== STICKY NAVIGATION BAR ==================== -->
+  <header class="sticky top-0 z-50 bg-charcoal/95 backdrop-blur-md border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20 gap-4">
+
+        <!-- Brand Logo: Geometric "S" Monogram + Wordmark -->
+        <a href="#top" class="flex items-center gap-3 group shrink-0" aria-label="Cyber Service Agency — sagency.ink">
+          <div class="w-11 h-11 rounded-xl bg-charcoal-dark border border-white/10 flex items-center justify-center p-1.5 group-hover:border-brandOrange transition-colors">
+            <!-- Custom Track A Geometric S Monogram with Orange Speed Lines & Curved Right Arc -->
+            <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full" aria-hidden="true">
+              <!-- Curved orange right arc -->
+              <path d="M46 10C54.5 15.2 59 23.2 59 32C59 40.8 54.5 48.8 46 54" stroke="#F37021" stroke-width="4.5" stroke-linecap="round"/>
+              <!-- Vibrant orange speed-line accents -->
+              <line x1="5" y1="22" x2="15" y2="22" stroke="#F37021" stroke-width="3.5" stroke-linecap="round"/>
+              <line x1="8" y1="30" x2="17" y2="30" stroke="#F37021" stroke-width="3.5" stroke-linecap="round"/>
+              <line x1="4" y1="42" x2="13" y2="42" stroke="#F37021" stroke-width="3.5" stroke-linecap="round"/>
+              <!-- Bold geometric "S" monogram -->
+              <path d="M43 17H24.5C19.8 17 17 19.6 17 23.5C17 27.6 19.8 29.8 25.2 30.8L35.8 32.8C41.8 33.9 45.2 37 45.2 42.5C45.2 48.4 40.8 52 33.8 52H17.5V44.2H33.2C36 44.2 37.4 43 37.4 41.3C37.4 39.4 35.8 38.4 32.5 37.8L22.2 35.8C16.2 34.7 12.8 31.4 12.8 25.6C12.8 19.4 17.5 14 25.5 14H43V17Z" fill="#FFFFFF"/>
+            </svg>
+          </div>
+          <div class="leading-tight">
+            <div class="font-display font-extrabold text-white text-sm sm:text-base tracking-wide">
+              CYBER SERVICE AGENCY
+            </div>
+            <div class="flex items-center gap-2 mt-0.5">
+              <span class="text-xs font-semibold text-brandOrange tracking-wider">sagency.ink</span>
+              <span class="hidden sm:inline-block text-[11px] text-gray-400">• Chetouane, Tlemcen</span>
+            </div>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-gray-200" aria-label="Main navigation">
+          <a href="#services" class="hover:text-brandOrange transition-colors" data-i18n="nav_services">Services</a>
+          <a href="#subscriptions" class="hover:text-brandOrange transition-colors" data-i18n="nav_subscriptions">Abonnements</a>
+          <a href="#institutions" class="hover:text-brandOrange transition-colors" data-i18n="nav_b2b">Institutions & B2B</a>
+          <a href="#contact" class="hover:text-brandOrange transition-colors" data-i18n="nav_contact">Contact</a>
+        </nav>
+
+        <!-- Right Controls: Language Switcher + WhatsApp CTA + Mobile Menu Toggle -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          <!-- Language Switcher (FR / AR / EN) -->
+          <div class="flex items-center bg-charcoal-dark border border-white/15 rounded-xl p-1" role="group" aria-label="Language switcher">
+            <button type="button" onclick="setLanguage('fr')" data-lang-btn="fr" class="lang-btn px-2.5 py-1.5 rounded-lg text-xs font-bold transition-colors cursor-pointer">FR</button>
+            <button type="button" onclick="setLanguage('ar')" data-lang-btn="ar" class="lang-btn px-2.5 py-1.5 rounded-lg text-xs font-bold transition-colors cursor-pointer">عربي</button>
+            <button type="button" onclick="setLanguage('en')" data-lang-btn="en" class="lang-btn px-2.5 py-1.5 rounded-lg text-xs font-bold transition-colors cursor-pointer">EN</button>
+          </div>
+
+          <!-- Desktop WhatsApp Button -->
+          <a href="https://wa.me/213553230655" target="_blank" rel="noopener noreferrer"
+             class="hidden sm:inline-flex items-center gap-2 bg-brandOrange hover:bg-brandOrange-hover text-white font-semibold text-sm px-4 py-2.5 rounded-xl transition-colors">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12.03 2C6.5 2 2 6.48 2 12c0 1.97.57 3.81 1.56 5.36L2.5 22l4.8-1.26A9.96 9.96 0 0 0 12.03 22C17.55 22 22 17.52 22 12S17.55 2 12.03 2zm5.82 14.13c-.25.7-1.45 1.33-2 1.41-.51.07-1.15.1-1.85-.12-.43-.14-.98-.32-1.68-.62-2.96-1.28-4.89-4.27-5.04-4.47-.15-.2-1.2-1.6-1.2-3.05 0-1.45.76-2.16 1.03-2.46.27-.3.59-.37.79-.37h.57c.18 0 .43-.07.67.51.25.59.84 2.04.91 2.19.08.15.13.32.03.52-.1.2-.15.32-.3.5-.15.17-.31.38-.44.51-.15.15-.3.31-.13.61.17.3.77 1.27 1.66 2.06 1.14 1.02 2.1 1.34 2.4 1.49.3.15.47.12.64-.07.18-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.72.81 2.02.96.3.15.5.22.57.34.07.12.07.72-.18 1.42z"/>
+            </svg>
+            <span dir="ltr">05.53.23.06.55</span>
+          </a>
+
+          <!-- Mobile Hamburger Menu Button -->
+          <button type="button" id="mobileMenuBtn" onclick="toggleMobileMenu()" aria-label="Toggle Menu" aria-expanded="false"
+                  class="lg:hidden p-2.5 rounded-xl bg-charcoal-dark border border-white/15 text-white hover:border-brandOrange transition-colors">
+            <svg id="menuIconOpen" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+            </svg>
+            <svg id="menuIconClose" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Navigation Drawer -->
+    <div id="mobileMenu" class="hidden lg:hidden bg-charcoal-dark border-t border-white/10 px-4 py-4 space-y-2">
+      <a href="#services" onclick="closeMobileMenu()" class="block px-4 py-3 rounded-xl text-sm font-medium text-gray-200 hover:bg-charcoal hover:text-brandOrange" data-i18n="nav_services">Services</a>
+      <a href="#subscriptions" onclick="closeMobileMenu()" class="block px-4 py-3 rounded-xl text-sm font-medium text-gray-200 hover:bg-charcoal hover:text-brandOrange" data-i18n="nav_subscriptions">Abonnements</a>
+      <a href="#institutions" onclick="closeMobileMenu()" class="block px-4 py-3 rounded-xl text-sm font-medium text-gray-200 hover:bg-charcoal hover:text-brandOrange" data-i18n="nav_b2b">Institutions & B2B</a>
+      <a href="#contact" onclick="closeMobileMenu()" class="block px-4 py-3 rounded-xl text-sm font-medium text-gray-200 hover:bg-charcoal hover:text-brandOrange" data-i18n="nav_contact">Contact</a>
+      <a href="https://wa.me/213553230655" target="_blank" rel="noopener noreferrer"
+         class="flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm px-4 py-3 rounded-xl mt-2">
+        <span data-i18n="cta_whatsapp_short">WhatsApp Direct</span>
+        <span dir="ltr">• 05.53.23.06.55</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- ==================== HERO SECTION ==================== -->
+  <section id="top" class="relative bg-charcoal bg-tech-grid text-white overflow-hidden">
+    <!-- Subtle geometric orange glow accents -->
+    <div class="pointer-events-none absolute -top-24 -right-24 w-80 h-80 rounded-full bg-brandOrange/15 blur-3xl"></div>
+    <div class="pointer-events-none absolute -bottom-24 -left-24 w-72 h-72 rounded-full bg-brandOrange/10 blur-3xl"></div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-24">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+
+        <!-- Left Hero Copy -->
+        <div class="lg:col-span-7 space-y-6">
+          <!-- Badges Row: Location + Live Open Status -->
+          <div class="flex flex-wrap items-center gap-3">
+            <span class="inline-flex items-center gap-2 bg-brandOrange text-white text-xs font-bold uppercase tracking-wider px-3.5 py-1.5 rounded-full">
+              <span>sagency.ink</span>
+              <span>•</span>
+              <span data-i18n="hero_badge_loc">Chetouane, Tlemcen</span>
+            </span>
+
+            <!-- Dynamic Live Open Status Badge (Algeria Time UTC+1) -->
+            <span id="liveStatusBadge" class="inline-flex items-center gap-2 bg-charcoal-dark border border-white/15 text-xs font-semibold px-3.5 py-1.5 rounded-full text-gray-200">
+              <span id="liveStatusDot" class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+              <span id="liveStatusText">Ouvert 7j/7 • 9h00 – 22h00</span>
+            </span>
+          </div>
+
+          <h1 class="font-display font-extrabold text-3xl sm:text-5xl lg:text-[3.25rem] leading-[1.15] tracking-tight text-white" data-i18n="hero_title">
+            Vos services numériques, académiques et techniques — en un seul endroit.
+          </h1>
+
+          <p class="text-base sm:text-lg text-gray-300 leading-relaxed max-w-2xl" data-i18n="hero_subtitle">
+            Impression de qualité, inscriptions en ligne (universités, écoles & centres de formation professionnelle), design graphique, maintenance PC & smartphone, solutions web, coaching individuel et abonnements Gemini, Claude & Canva — en face de Belarbi Mansour, près de la Résidence Universitaire Chetouane.
+          </p>
+
+          <!-- Primary & Secondary Hero CTAs -->
+          <div class="flex flex-col sm:flex-row gap-3.5 pt-2">
+            <a href="https://wa.me/213553230655" target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center justify-center gap-2.5 bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-base px-6 py-4 rounded-xl transition-colors shadow-lg shadow-emerald-950/30">
+              <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12.03 2C6.5 2 2 6.48 2 12c0 1.97.57 3.81 1.56 5.36L2.5 22l4.8-1.26A9.96 9.96 0 0 0 12.03 22C17.55 22 22 17.52 22 12S17.55 2 12.03 2zm5.82 14.13c-.25.7-1.45 1.33-2 1.41-.51.07-1.15.1-1.85-.12-.43-.14-.98-.32-1.68-.62-2.96-1.28-4.89-4.27-5.04-4.47-.15-.2-1.2-1.6-1.2-3.05 0-1.45.76-2.16 1.03-2.46.27-.3.59-.37.79-.37h.57c.18 0 .43-.07.67.51.25.59.84 2.04.91 2.19.08.15.13.32.03.52-.1.2-.15.32-.3.5-.15.17-.31.38-.44.51-.15.15-.3.31-.13.61.17.3.77 1.27 1.66 2.06 1.14 1.02 2.1 1.34 2.4 1.49.3.15.47.12.64-.07.18-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.72.81 2.02.96.3.15.5.22.57.34.07.12.07.72-.18 1.42z"/>
+              </svg>
+              <span data-i18n="hero_cta_whatsapp">Contacter sur WhatsApp</span>
+            </a>
+
+            <a href="#services"
+               class="inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/15 border border-white/20 text-white font-semibold text-base px-6 py-4 rounded-xl transition-colors">
+              <span data-i18n="hero_cta_services">Découvrir nos services</span>
+              <svg class="w-4 h-4 rtl:rotate-180" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Hero Modular Summary Card -->
+        <div class="lg:col-span-5">
+          <div class="bg-charcoal-dark/90 border border-white/15 rounded-2xl p-6 sm:p-7 space-y-5 shadow-2xl">
+            <!-- Card Header -->
+            <div class="flex items-center justify-between border-b border-white/10 pb-4">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-brandOrange/15 border border-brandOrange/40 flex items-center justify-center">
+                  <svg viewBox="0 0 64 64" fill="none" class="w-7 h-7" aria-hidden="true">
+                    <path d="M46 10C54.5 15.2 59 23.2 59 32C59 40.8 54.5 48.8 46 54" stroke="#F37021" stroke-width="4.5" stroke-linecap="round"/>
+                    <line x1="5" y1="22" x2="15" y2="22" stroke="#F37021" stroke-width="3.5" stroke-linecap="round"/>
+                    <line x1="8" y1="30" x2="17" y2="30" stroke="#F37021" stroke-width="3.5" stroke-linecap="round"/>
+                    <path d="M43 17H24.5C19.8 17 17 19.6 17 23.5C17 27.6 19.8 29.8 25.2 30.8L35.8 32.8C41.8 33.9 45.2 37 45.2 42.5C45.2 48.4 40.8 52 33.8 52H17.5V44.2H33.2C36 44.2 37.4 43 37.4 41.3C37.4 39.4 35.8 38.4 32.5 37.8L22.2 35.8C16.2 34.7 12.8 31.4 12.8 25.6C12.8 19.4 17.5 14 25.5 14H43V17Z" fill="#FFFFFF"/>
+                  </svg>
+                </div>
+                <div>
+                  <div class="text-xs font-bold uppercase tracking-wider text-brandOrange" data-i18n="card_hub_label">Guichet Digital</div>
+                  <div class="font-display font-bold text-white text-base">sagency.ink</div>
+                </div>
+              </div>
+              <span class="text-xs font-mono bg-white/10 text-gray-200 px-2.5 py-1 rounded-lg" dir="ltr">WPC2+6R5</span>
+            </div>
+
+            <!-- 4 Verified Highlights Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              <div class="bg-charcoal rounded-xl p-4 border border-white/10">
+                <div class="text-brandOrange font-display font-extrabold text-lg" data-i18n="pill_hours_title">7j/7</div>
+                <div class="text-xs text-gray-300 mt-1" data-i18n="pill_hours_desc">Ouvert tous les jours de 9h00 à 22h00</div>
+              </div>
+              <div class="bg-charcoal rounded-xl p-4 border border-white/10">
+                <div class="text-brandOrange font-display font-extrabold text-lg" data-i18n="pill_docs_title">Rigueur Officielle</div>
+                <div class="text-xs text-gray-300 mt-1" data-i18n="pill_docs_desc">Dossiers propres, complets et vérifiés</div>
+              </div>
+              <div class="bg-charcoal rounded-xl p-4 border border-white/10">
+                <div class="text-brandOrange font-display font-extrabold text-lg" data-i18n="pill_tech_title">PC & Smartphone</div>
+                <div class="text-xs text-gray-300 mt-1" data-i18n="pill_tech_desc">Diagnostic, réparation et optimisation</div>
+              </div>
+              <div class="bg-charcoal rounded-xl p-4 border border-white/10">
+                <div class="text-brandOrange font-display font-extrabold text-lg" data-i18n="pill_edu_title">Partenaire Éducatif</div>
+                <div class="text-xs text-gray-300 mt-1" data-i18n="pill_edu_desc">Confiance des enseignants tous cycles</div>
+              </div>
+            </div>
+
+            <!-- Verified Quick Channels Bar -->
+            <div class="pt-2 border-t border-white/10 flex flex-wrap items-center justify-between gap-3 text-xs text-gray-300">
+              <a href="https://linktr.ee/stscs" target="_blank" rel="noopener noreferrer"
+                 class="inline-flex items-center gap-1.5 text-white hover:text-brandOrange font-semibold transition-colors">
+                <svg class="w-4 h-4 text-brandOrange" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/>
+                </svg>
+                <span dir="ltr">linktr.ee/stscs</span>
+              </a>
+              <a href="https://maps.app.goo.gl/KnrNM6B5LggHiaKU9" target="_blank" rel="noopener noreferrer"
+                 class="inline-flex items-center gap-1.5 text-brandOrange hover:underline font-semibold">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                </svg>
+                <span data-i18n="card_open_maps">Itinéraire Google Maps</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+    <!-- Orange structural bottom accent strip -->
+    <div class="h-1.5 w-full bg-brandOrange"></div>
+  </section>
+
+  <!-- ==================== COMPLETE SERVICE CATALOG ==================== -->
+  <section id="services" class="py-16 sm:py-24 bg-offWhite">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <!-- Section Heading -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+        <div class="max-w-2xl">
+          <span class="inline-block bg-brandOrange/10 text-brandOrange font-bold text-xs uppercase tracking-wider px-3.5 py-1.5 rounded-full mb-3" data-i18n="services_kicker">
+            Catalogue Complet
+          </span>
+          <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-charcoal tracking-tight" data-i18n="services_title">
+            Nos services à Chetouane & à distance
+          </h2>
+          <div class="w-16 h-1.5 bg-brandOrange rounded-full mt-4"></div>
+        </div>
+
+        <!-- Category Filter Tabs -->
+        <div class="flex flex-wrap gap-2" role="tablist" aria-label="Filter services">
+          <button type="button" onclick="filterServices('all')" data-filter="all"
+                  class="filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-colors cursor-pointer" data-i18n="filter_all">
+            Tous (8)
+          </button>
+          <button type="button" onclick="filterServices('academic')" data-filter="academic"
+                  class="filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-colors cursor-pointer" data-i18n="filter_academic">
+            Étudiants & Admin
+          </button>
+          <button type="button" onclick="filterServices('tech')" data-filter="tech"
+                  class="filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-colors cursor-pointer" data-i18n="filter_tech">
+            Design, PC & Web
+          </button>
+          <button type="button" onclick="filterServices('pro')" data-filter="pro"
+                  class="filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-colors cursor-pointer" data-i18n="filter_pro">
+            Formation, Outils & B2B
+          </button>
+        </div>
+      </div>
+
+      <!-- Modular Services Grid (Rendered cleanly via JS for seamless trilingual sync) -->
+      <div id="servicesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+
+    </div>
+  </section>
+
+  <!-- ==================== PREMIUM SUBSCRIPTIONS SPOTLIGHT ==================== -->
+  <section id="subscriptions" class="py-16 sm:py-20 bg-charcoal bg-tech-grid text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-2xl mb-10">
+        <span class="inline-block bg-brandOrange text-white font-bold text-xs uppercase tracking-wider px-3.5 py-1.5 rounded-full mb-3" data-i18n="sub_kicker">
+          Outils & Productivité
+        </span>
+        <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white" data-i18n="sub_title">
+          Abonnements Plateformes Premium
+        </h2>
+        <p class="text-gray-300 mt-3 text-base" data-i18n="sub_subtitle">
+          Accédez facilement aux meilleurs outils d'intelligence artificielle et de création graphique — activation rapide sur place à Chetouane ou via WhatsApp.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Gemini Card -->
+        <div class="bg-charcoal-dark border border-white/15 rounded-2xl p-6 flex flex-col justify-between hover:border-brandOrange transition-colors">
+          <div>
+            <div class="flex items-center justify-between mb-5">
+              <div class="w-12 h-12 rounded-xl bg-brandOrange/15 border border-brandOrange/40 flex items-center justify-center text-brandOrange">
+                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z"/>
+                </svg>
+              </div>
+              <span class="text-xs font-bold uppercase tracking-wider text-brandOrange bg-brandOrange/10 px-3 py-1 rounded-full">AI</span>
+            </div>
+            <h3 class="font-display font-bold text-xl text-white">Gemini</h3>
+            <p class="text-sm text-gray-300 mt-2 leading-relaxed" data-i18n="sub_gemini_desc">
+              Recherche académique avancée, rédaction assistée, synthèse de documents et productivité quotidienne.
+            </p>
+          </div>
+          <a href="#" onclick="openServiceWhatsApp('Gemini'); return false;"
+             class="mt-6 inline-flex items-center justify-center gap-2 w-full bg-white/10 hover:bg-brandOrange text-white font-semibold text-sm py-3 rounded-xl transition-colors" data-i18n="sub_cta">
+            Demander sur WhatsApp
+          </a>
+        </div>
+
+        <!-- Claude Card -->
+        <div class="bg-charcoal-dark border border-white/15 rounded-2xl p-6 flex flex-col justify-between hover:border-brandOrange transition-colors">
+          <div>
+            <div class="flex items-center justify-between mb-5">
+              <div class="w-12 h-12 rounded-xl bg-brandOrange/15 border border-brandOrange/40 flex items-center justify-center text-brandOrange">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                </svg>
+              </div>
+              <span class="text-xs font-bold uppercase tracking-wider text-brandOrange bg-brandOrange/10 px-3 py-1 rounded-full">AI & Code</span>
+            </div>
+            <h3 class="font-display font-bold text-xl text-white">Claude</h3>
+            <p class="text-sm text-gray-300 mt-2 leading-relaxed" data-i18n="sub_claude_desc">
+              Analyse approfondie de mémoires, programmation, structuration de rapports et assistance rédactionnelle précise.
+            </p>
+          </div>
+          <a href="#" onclick="openServiceWhatsApp('Claude'); return false;"
+             class="mt-6 inline-flex items-center justify-center gap-2 w-full bg-white/10 hover:bg-brandOrange text-white font-semibold text-sm py-3 rounded-xl transition-colors" data-i18n="sub_cta">
+            Demander sur WhatsApp
+          </a>
+        </div>
+
+        <!-- Canva Card -->
+        <div class="bg-charcoal-dark border border-white/15 rounded-2xl p-6 flex flex-col justify-between hover:border-brandOrange transition-colors">
+          <div>
+            <div class="flex items-center justify-between mb-5">
+              <div class="w-12 h-12 rounded-xl bg-brandOrange/15 border border-brandOrange/40 flex items-center justify-center text-brandOrange">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                </svg>
+              </div>
+              <span class="text-xs font-bold uppercase tracking-wider text-brandOrange bg-brandOrange/10 px-3 py-1 rounded-full">Design</span>
+            </div>
+            <h3 class="font-display font-bold text-xl text-white">Canva</h3>
+            <p class="text-sm text-gray-300 mt-2 leading-relaxed" data-i18n="sub_canva_desc">
+              Présentations académiques, CV modernes, affiches et visuels professionnels avec modèles et ressources premium.
+            </p>
+          </div>
+          <a href="#" onclick="openServiceWhatsApp('Canva'); return false;"
+             class="mt-6 inline-flex items-center justify-center gap-2 w-full bg-white/10 hover:bg-brandOrange text-white font-semibold text-sm py-3 rounded-xl transition-colors" data-i18n="sub_cta">
+            Demander sur WhatsApp
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== INSTITUTIONS, EDUCATORS & HOW WE WORK ==================== -->
+  <section id="institutions" class="py-16 sm:py-24 bg-white border-b border-offWhite-border">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+
+        <!-- Left: Institutional Credibility & Free Event Support -->
+        <div class="lg:col-span-7 space-y-6">
+          <span class="inline-block bg-brandOrange/10 text-brandOrange font-bold text-xs uppercase tracking-wider px-3.5 py-1.5 rounded-full" data-i18n="b2b_kicker">
+            Enseignants, Centres & Institutions
+          </span>
+          <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-charcoal leading-tight" data-i18n="b2b_title">
+            Un partenaire fiable pour les enseignants et établissements de Tlemcen
+          </h2>
+          <p class="text-gray-600 text-base leading-relaxed" data-i18n="b2b_desc">
+            Nous accompagnons au quotidien les enseignants et éducateurs de la ville à travers tous les cycles scolaires et universitaires. Chaque démarche et document administratif est traité avec une rigueur formelle digne des standards officiels.
+          </p>
+
+          <!-- Three Structured Pillars (No tables) -->
+          <div class="space-y-4 pt-2">
+            <div class="flex gap-4 p-5 rounded-2xl bg-offWhite border border-offWhite-border">
+              <div class="w-11 h-11 rounded-xl bg-charcoal text-brandOrange flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+                </svg>
+              </div>
+              <div>
+                <h3 class="font-display font-bold text-charcoal text-base" data-i18n="b2b_p1_title">Soutien gratuit pour vos événements & activités</h3>
+                <p class="text-sm text-gray-600 mt-1 leading-relaxed" data-i18n="b2b_p1_desc">
+                  Pour nos centres et institutions partenaires : accompagnement gratuit dans l'organisation d'événements et activités grâce à nos outils de design, d'impression et de communication digitale.
+                </p>
+              </div>
+            </div>
+
+            <div class="flex gap-4 p-5 rounded-2xl bg-offWhite border border-offWhite-border">
+              <div class="w-11 h-11 rounded-xl bg-charcoal text-brandOrange flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+                </svg>
+              </div>
+              <div>
+                <h3 class="font-display font-bold text-charcoal text-base" data-i18n="b2b_p2_title">Coaching individuel bureautique & accueil client</h3>
+                <p class="text-sm text-gray-600 mt-1 leading-relaxed" data-i18n="b2b_p2_desc">
+                  Formation personnalisée 1-à-1 sur Word, Excel, PowerPoint et compétences numériques essentielles, ainsi qu'une formation pratique sur le service client et la gestion professionnelle des usagers.
+                </p>
+              </div>
+            </div>
+
+            <div class="flex gap-4 p-5 rounded-2xl bg-offWhite border border-offWhite-border">
+              <div class="w-11 h-11 rounded-xl bg-charcoal text-brandOrange flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                </svg>
+              </div>
+              <div>
+                <h3 class="font-display font-bold text-charcoal text-base" data-i18n="b2b_p3_title">Dossiers administratifs conformes et soignés</h3>
+                <p class="text-sm text-gray-600 mt-1 leading-relaxed" data-i18n="b2b_p3_desc">
+                  Inscriptions en ligne auprès des universités, écoles et centres/instituts de formation professionnelle, confirmation des vœux, orientation des spécialités et impression complète des dossiers.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Simple 3-Step Workflow Card -->
+        <div class="lg:col-span-5">
+          <div class="bg-charcoal text-white rounded-2xl p-7 sm:p-8 border border-charcoal-light">
+            <span class="inline-block bg-brandOrange text-white text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full mb-4" data-i18n="steps_kicker">
+              Simple & Rapide
+            </span>
+            <h3 class="font-display font-extrabold text-2xl text-white mb-6" data-i18n="steps_title">
+              Comment ça marche ?
+            </h3>
+
+            <div class="space-y-6">
+              <div class="flex gap-4">
+                <div class="w-9 h-9 rounded-xl bg-brandOrange text-white font-display font-extrabold text-sm flex items-center justify-center shrink-0">01</div>
+                <div>
+                  <h4 class="font-display font-bold text-base text-white" data-i18n="step1_title">Écrivez sur WhatsApp ou passez nous voir</h4>
+                  <p class="text-sm text-gray-300 mt-1" data-i18n="step1_desc">Contactez-nous au 05.53.23.06.55 ou rendez-vous directement à Chetouane, en face de Belarbi Mansour.</p>
+                </div>
+              </div>
+
+              <div class="flex gap-4">
+                <div class="w-9 h-9 rounded-xl bg-brandOrange text-white font-display font-extrabold text-sm flex items-center justify-center shrink-0">02</div>
+                <div>
+                  <h4 class="font-display font-bold text-base text-white" data-i18n="step2_title">Envoyez vos fichiers ou votre besoin</h4>
+                  <p class="text-sm text-gray-300 mt-1" data-i18n="step2_desc">Partagez vos documents à imprimer, informations d'inscription, appareil à réparer ou cahier des charges.</p>
+                </div>
+              </div>
+
+              <div class="flex gap-4">
+                <div class="w-9 h-9 rounded-xl bg-brandOrange text-white font-display font-extrabold text-sm flex items-center justify-center shrink-0">03</div>
+                <div>
+                  <h4 class="font-display font-bold text-base text-white" data-i18n="step3_title">Récupérez un résultat propre et prêt</h4>
+                  <p class="text-sm text-gray-300 mt-1" data-i18n="step3_desc">Retrait rapide sur place ou livraison numérique, tous les jours de 9h00 à 22h00.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-8 pt-6 border-t border-white/10">
+              <a href="mailto:stscs.13@gmail.com?subject=Partenariat%20%2F%20Demande%20Cyber%20Service%20Agency"
+                 class="inline-flex items-center justify-center gap-2 w-full bg-white text-charcoal hover:bg-brandOrange hover:text-white font-bold text-sm py-3.5 rounded-xl transition-colors">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                </svg>
+                <span data-i18n="b2b_email_cta">Envoyer un email professionnel</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CONTACT, QUICK REQUEST BUILDER & LOCATION ==================== -->
+  <section id="contact" class="py-16 sm:py-24 bg-offWhite">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <div class="max-w-2xl mb-10">
+        <span class="inline-block bg-brandOrange/10 text-brandOrange font-bold text-xs uppercase tracking-wider px-3.5 py-1.5 rounded-full mb-3" data-i18n="contact_kicker">
+          Contact & Localisation
+        </span>
+        <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-charcoal" data-i18n="contact_title">
+          Parlons de votre demande
+        </h2>
+        <div class="w-16 h-1.5 bg-brandOrange rounded-full mt-4"></div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+
+        <!-- Left: Quick Interactive Request Builder (Direct WhatsApp + Email) -->
+        <div class="lg:col-span-6 bg-white border border-offWhite-border rounded-2xl p-6 sm:p-8 shadow-sm">
+          <h3 class="font-display font-bold text-xl text-charcoal mb-1" data-i18n="form_title">Demande Rapide</h3>
+          <p class="text-sm text-gray-500 mb-6" data-i18n="form_subtitle">
+            Choisissez votre service et envoyez votre message directement sur notre WhatsApp professionnel ou par email.
+          </p>
+
+          <form id="quickRequestForm" onsubmit="submitWhatsAppForm(event)" class="space-y-4">
+            <div>
+              <label for="reqService" class="block text-xs font-bold uppercase tracking-wider text-charcoal mb-1.5" data-i18n="form_label_service">
+                Service souhaité
+              </label>
+              <select id="reqService" onchange="updatePreview()"
+                      class="w-full rounded-xl border border-offWhite-border bg-offWhite/60 px-4 py-3 text-sm text-charcoal font-medium focus:outline-none focus:border-brandOrange focus:bg-white">
+                <!-- Options populated dynamically in active language -->
+              </select>
+            </div>
+
+            <div>
+              <label for="reqName" class="block text-xs font-bold uppercase tracking-wider text-charcoal mb-1.5" data-i18n="form_label_name">
+                Votre nom (optionnel)
+              </label>
+              <input id="reqName" type="text" oninput="updatePreview()" placeholder="Ex: Amine / École..."
+                     class="w-full rounded-xl border border-offWhite-border bg-offWhite/60 px-4 py-3 text-sm text-charcoal focus:outline-none focus:border-brandOrange focus:bg-white" />
+            </div>
+
+            <div>
+              <label for="reqNotes" class="block text-xs font-bold uppercase tracking-wider text-charcoal mb-1.5" data-i18n="form_label_notes">
+                Détails de la demande
+              </label>
+              <textarea id="reqNotes" rows="3" oninput="updatePreview()" placeholder="Ex: Impression mémoire couleur + reliure, inscription en ligne, réparation PC..."
+                        class="w-full rounded-xl border border-offWhite-border bg-offWhite/60 px-4 py-3 text-sm text-charcoal focus:outline-none focus:border-brandOrange focus:bg-white resize-none"></textarea>
+            </div>
+
+            <!-- Live Message Preview -->
+            <div class="rounded-xl bg-offWhite border border-offWhite-border p-3.5">
+              <div class="text-[11px] font-bold uppercase tracking-wider text-gray-500 mb-1" data-i18n="form_preview_label">Aperçu du message</div>
+              <p id="messagePreview" class="text-xs text-charcoal leading-relaxed whitespace-pre-line"></p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+              <button type="submit"
+                      class="inline-flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm py-3.5 px-5 rounded-xl transition-colors cursor-pointer">
+                <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12.03 2C6.5 2 2 6.48 2 12c0 1.97.57 3.81 1.56 5.36L2.5 22l4.8-1.26A9.96 9.96 0 0 0 12.03 22C17.55 22 22 17.52 22 12S17.55 2 12.03 2zm5.82 14.13c-.25.7-1.45 1.33-2 1.41-.51.07-1.15.1-1.85-.12-.43-.14-.98-.32-1.68-.62-2.96-1.28-4.89-4.27-5.04-4.47-.15-.2-1.2-1.6-1.2-3.05 0-1.45.76-2.16 1.03-2.46.27-.3.59-.37.79-.37h.57c.18 0 .43-.07.67.51.25.59.84 2.04.91 2.19.08.15.13.32.03.52-.1.2-.15.32-.3.5-.15.17-.31.38-.44.51-.15.15-.3.31-.13.61.17.3.77 1.27 1.66 2.06 1.14 1.02 2.1 1.34 2.4 1.49.3.15.47.12.64-.07.18-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.72.81 2.02.96.3.15.5.22.57.34.07.12.07.72-.18 1.42z"/>
+                </svg>
+                <span data-i18n="form_btn_wa">Envoyer sur WhatsApp</span>
+              </button>
+
+              <button type="button" onclick="sendEmailForm()"
+                      class="inline-flex items-center justify-center gap-2 bg-charcoal hover:bg-brandOrange text-white font-bold text-sm py-3.5 px-5 rounded-xl transition-colors cursor-pointer">
+                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                </svg>
+                <span data-i18n="form_btn_email">Envoyer par Email</span>
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Right: Verified Contact Details & Stylized Chetouane Map Card -->
+        <div class="lg:col-span-6 flex flex-col gap-6">
+
+          <!-- Contact Details Card (STRICTLY verified active channels ONLY) -->
+          <div class="bg-charcoal text-white rounded-2xl p-6 sm:p-7 space-y-5">
+            <div class="flex items-center justify-between border-b border-white/10 pb-4">
+              <div>
+                <h3 class="font-display font-bold text-lg text-white" data-i18n="info_title">Coordonnées Officielles</h3>
+                <p class="text-xs text-gray-400 mt-0.5" data-i18n="info_hours">Ouvert tous les jours (Lun–Dim) • 9h00 – 22h00</p>
+              </div>
+              <span class="bg-brandOrange/20 text-brandOrange text-xs font-bold px-3 py-1 rounded-full">7j/7</span>
+            </div>
+
+            <div class="space-y-3.5 text-sm">
+              <!-- WhatsApp -->
+              <div class="flex items-center justify-between gap-3 bg-charcoal-dark rounded-xl p-3.5 border border-white/10">
+                <div class="min-w-0">
+                  <div class="text-[11px] uppercase tracking-wider text-gray-400 font-semibold">WhatsApp Business</div>
+                  <a href="https://wa.me/213553230655" target="_blank" rel="noopener noreferrer" class="font-display font-bold text-white hover:text-brandOrange transition-colors" dir="ltr">
+                    05.53.23.06.55
+                  </a>
+                </div>
+                <button type="button" onclick="copyText('05.53.23.06.55')" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-brandOrange text-xs font-semibold transition-colors cursor-pointer shrink-0" data-i18n="btn_copy">
+                  Copier
+                </button>
+              </div>
+
+              <!-- Email -->
+              <div class="flex items-center justify-between gap-3 bg-charcoal-dark rounded-xl p-3.5 border border-white/10">
+                <div class="min-w-0">
+                  <div class="text-[11px] uppercase tracking-wider text-gray-400 font-semibold">Email</div>
+                  <a href="mailto:stscs.13@gmail.com" class="font-semibold text-white hover:text-brandOrange transition-colors break-all" dir="ltr">
+                    stscs.13@gmail.com
+                  </a>
+                </div>
+                <button type="button" onclick="copyText('stscs.13@gmail.com')" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-brandOrange text-xs font-semibold transition-colors cursor-pointer shrink-0" data-i18n="btn_copy">
+                  Copier
+                </button>
+              </div>
+
+              <!-- Linktree Hub -->
+              <div class="flex items-center justify-between gap-3 bg-charcoal-dark rounded-xl p-3.5 border border-white/10">
+                <div class="min-w-0">
+                  <div class="text-[11px] uppercase tracking-wider text-gray-400 font-semibold" data-i18n="label_all_links">Tous nos liens</div>
+                  <a href="https://linktr.ee/stscs" target="_blank" rel="noopener noreferrer" class="font-semibold text-brandOrange hover:underline" dir="ltr">
+                    linktr.ee/stscs
+                  </a>
+                </div>
+                <a href="https://linktr.ee/stscs" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-brandOrange text-xs font-semibold transition-colors shrink-0" data-i18n="btn_open">
+                  Ouvrir
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Stylized Landmark Location Card + Google Maps Button -->
+          <div class="bg-white border border-offWhite-border rounded-2xl p-6 space-y-4">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <div class="text-xs font-bold uppercase tracking-wider text-brandOrange mb-1" data-i18n="loc_label">Notre Adresse</div>
+                <p class="font-semibold text-charcoal text-sm sm:text-base" data-i18n="loc_address">
+                  Chetouane, Tlemcen — en face de Belarbi Mansour, près de la Résidence Universitaire Chetouane
+                </p>
+              </div>
+              <button type="button" onclick="copyText('WPC2+6R5')" title="Copy Plus Code"
+                      class="shrink-0 font-mono text-xs font-bold bg-offWhite hover:bg-brandOrange hover:text-white text-charcoal border border-offWhite-border px-2.5 py-1.5 rounded-lg transition-colors cursor-pointer" dir="ltr">
+                WPC2+6R5
+              </button>
+            </div>
+
+            <!-- Clean Inline SVG Neighborhood Schematic (Zero external image dependencies) -->
+            <div class="rounded-xl overflow-hidden border border-offWhite-border bg-offWhite relative">
+              <svg viewBox="0 0 560 190" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-auto block" role="img" aria-label="Plan Chetouane Tlemcen Cyber Service Agency">
+                <!-- Background map surface -->
+                <rect width="560" height="190" fill="#F5F3EE"/>
+                <!-- Subtle blocks -->
+                <rect x="20" y="18" width="145" height="62" rx="10" fill="#E9E4DB"/>
+                <rect x="395" y="18" width="145" height="62" rx="10" fill="#E9E4DB"/>
+                <rect x="20" y="116" width="165" height="58" rx="10" fill="#E9E4DB"/>
+                <rect x="365" y="116" width="175" height="58" rx="10" fill="#E9E4DB"/>
+                <!-- Main Road -->
+                <rect x="0" y="88" width="560" height="20" fill="#D8D2C7"/>
+                <line x1="0" y1="98" x2="560" y2="98" stroke="#FFFFFF" stroke-width="2" stroke-dasharray="10 8"/>
+                <!-- Vertical connector street -->
+                <rect x="268" y="0" width="16" height="190" fill="#D8D2C7"/>
+
+                <!-- Landmark 1: Belarbi Mansour (Opposite) -->
+                <rect x="190" y="16" width="174" height="54" rx="10" fill="#FFFFFF" stroke="#CFC8BC" stroke-width="1.5"/>
+                <text x="277" y="40" text-anchor="middle" fill="#2B2D2F" font-family="Montserrat, sans-serif" font-size="11" font-weight="700">BELARBI MANSOUR</text>
+                <text x="277" y="56" text-anchor="middle" fill="#6B7280" font-family="Work Sans, sans-serif" font-size="10">Chetouane, Tlemcen</text>
+
+                <!-- Landmark 2: Résidence Universitaire Chetouane (Nearby) -->
+                <text x="467" y="46" text-anchor="middle" fill="#52565B" font-family="Montserrat, sans-serif" font-size="9.5" font-weight="700">RÉSIDENCE UNIV.</text>
+                <text x="467" y="60" text-anchor="middle" fill="#6B7280" font-family="Work Sans, sans-serif" font-size="9.5">Chetouane</text>
+
+                <!-- Cyber Service Agency Pin (Directly opposite Belarbi Mansour) -->
+                <rect x="180" y="118" width="194" height="56" rx="12" fill="#2B2D2F"/>
+                <circle cx="204" cy="146" r="13" fill="#F37021"/>
+                <text x="204" y="150" text-anchor="middle" fill="#FFFFFF" font-family="Montserrat, sans-serif" font-size="13" font-weight="800">S</text>
+                <text x="226" y="143" fill="#FFFFFF" font-family="Montserrat, sans-serif" font-size="10.5" font-weight="800">CYBER SERVICE AGENCY</text>
+                <text x="226" y="159" fill="#F37021" font-family="Work Sans, sans-serif" font-size="10" font-weight="600">sagency.ink • WPC2+6R5</text>
+              </svg>
+            </div>
+
+            <a href="https://maps.app.goo.gl/KnrNM6B5LggHiaKU9" target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center justify-center gap-2 w-full bg-brandOrange hover:bg-brandOrange-hover text-white font-bold text-sm py-3.5 px-5 rounded-xl transition-colors">
+              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+              </svg>
+              <span data-i18n="loc_btn_maps">Ouvrir dans Google Maps</span>
+            </a>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="bg-charcoal-dark text-gray-300 border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-start">
+
+        <!-- Brand Column -->
+        <div class="space-y-3">
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-lg bg-charcoal border border-white/10 flex items-center justify-center p-1">
+              <svg viewBox="0 0 64 64" fill="none" class="w-full h-full" aria-hidden="true">
+                <path d="M46 10C54.5 15.2 59 23.2 59 32C59 40.8 54.5 48.8 46 54" stroke="#F37021" stroke-width="4.5" stroke-linecap="round"/>
+                <line x1="5" y1="22" x2="15" y2="22" stroke="#F37021" stroke-width="3.5" stroke-linecap="round"/>
+                <line x1="8" y1="30" x2="17" y2="30" stroke="#F37021" stroke-width="3.5" stroke-linecap="round"/>
+                <path d="M43 17H24.5C19.8 17 17 19.6 17 23.5C17 27.6 19.8 29.8 25.2 30.8L35.8 32.8C41.8 33.9 45.2 37 45.2 42.5C45.2 48.4 40.8 52 33.8 52H17.5V44.2H33.2C36 44.2 37.4 43 37.4 41.3C37.4 39.4 35.8 38.4 32.5 37.8L22.2 35.8C16.2 34.7 12.8 31.4 12.8 25.6C12.8 19.4 17.5 14 25.5 14H43V17Z" fill="#FFFFFF"/>
+              </svg>
+            </div>
+            <div>
+              <div class="font-display font-extrabold text-white text-sm">CYBER SERVICE AGENCY</div>
+              <div class="text-xs text-brandOrange font-semibold">sagency.ink</div>
+            </div>
+          </div>
+          <p class="text-xs text-gray-400 leading-relaxed max-w-xs" data-i18n="footer_tagline">
+            Services numériques, académiques, administratifs et techniques à Chetouane, Tlemcen — ouvert 7j/7 de 9h00 à 22h00.
+          </p>
+        </div>
+
+        <!-- Quick Navigation -->
+        <div>
+          <h4 class="font-display font-bold text-white text-xs uppercase tracking-wider mb-3" data-i18n="footer_nav">Navigation</h4>
+          <ul class="space-y-2 text-sm">
+            <li><a href="#services" class="hover:text-brandOrange transition-colors" data-i18n="nav_services">Services</a></li>
+            <li><a href="#subscriptions" class="hover:text-brandOrange transition-colors" data-i18n="nav_subscriptions">Abonnements</a></li>
+            <li><a href="#institutions" class="hover:text-brandOrange transition-colors" data-i18n="nav_b2b">Institutions & B2B</a></li>
+            <li><a href="#contact" class="hover:text-brandOrange transition-colors" data-i18n="nav_contact">Contact</a></li>
+          </ul>
+        </div>
+
+        <!-- Verified Active Channels ONLY -->
+        <div>
+          <h4 class="font-display font-bold text-white text-xs uppercase tracking-wider mb-3" data-i18n="footer_channels">Canaux Actifs</h4>
+          <ul class="space-y-2 text-sm">
+            <li>
+              <a href="https://wa.me/213553230655" target="_blank" rel="noopener noreferrer" class="hover:text-brandOrange transition-colors">
+                WhatsApp : <span dir="ltr">05.53.23.06.55</span>
+              </a>
+            </li>
+            <li>
+              <a href="mailto:stscs.13@gmail.com" class="hover:text-brandOrange transition-colors">
+                Email : <span dir="ltr">stscs.13@gmail.com</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://linktr.ee/stscs" target="_blank" rel="noopener noreferrer" class="hover:text-brandOrange transition-colors">
+                <span dir="ltr">linktr.ee/stscs</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://maps.app.goo.gl/KnrNM6B5LggHiaKU9" target="_blank" rel="noopener noreferrer" class="hover:text-brandOrange transition-colors" data-i18n="loc_btn_maps">
+                Ouvrir dans Google Maps
+              </a>
+            </li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="mt-10 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-gray-500">
+        <div>© 2026 Cyber Service Agency — sagency.ink</div>
+        <div data-i18n="footer_loc">Chetouane, Tlemcen • En face de Belarbi Mansour (WPC2+6R5)</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== FLOATING WHATSAPP ACTION BUTTON ==================== -->
+  <a id="floatingWaBtn" href="https://wa.me/213553230655" target="_blank" rel="noopener noreferrer"
+     aria-label="WhatsApp Cyber Service Agency"
+     class="fixed bottom-5 right-5 z-40 inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm px-4 py-3.5 rounded-full shadow-xl shadow-black/25 transition-transform hover:scale-105">
+    <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M12.03 2C6.5 2 2 6.48 2 12c0 1.97.57 3.81 1.56 5.36L2.5 22l4.8-1.26A9.96 9.96 0 0 0 12.03 22C17.55 22 22 17.52 22 12S17.55 2 12.03 2zm5.82 14.13c-.25.7-1.45 1.33-2 1.41-.51.07-1.15.1-1.85-.12-.43-.14-.98-.32-1.68-.62-2.96-1.28-4.89-4.27-5.04-4.47-.15-.2-1.2-1.6-1.2-3.05 0-1.45.76-2.16 1.03-2.46.27-.3.59-.37.79-.37h.57c.18 0 .43-.07.67.51.25.59.84 2.04.91 2.19.08.15.13.32.03.52-.1.2-.15.32-.3.5-.15.17-.31.38-.44.51-.15.15-.3.31-.13.61.17.3.77 1.27 1.66 2.06 1.14 1.02 2.1 1.34 2.4 1.49.3.15.47.12.64-.07.18-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.72.81 2.02.96.3.15.5.22.57.34.07.12.07.72-.18 1.42z"/>
+    </svg>
+    <span class="hidden sm:inline" data-i18n="float_wa">WhatsApp</span>
+  </a>
+
+  <!-- ==================== CUSTOM TOAST NOTIFICATION (Replaces alert) ==================== -->
+  <div id="toast" role="status" aria-live="polite"
+       class="pointer-events-none fixed bottom-20 left-1/2 -translate-x-1/2 z-50 bg-charcoal text-white border border-brandOrange px-5 py-3 rounded-xl text-sm font-semibold shadow-xl opacity-0 translate-y-2">
+    Copié !
+  </div>
+
+  <!-- ==================== APPLICATION LOGIC & TRILINGUAL DATA ==================== -->
+  <script>
+    /**
+     * Complete Trilingual Dictionary (FR / AR / EN)
+     * Strictly follows Cyber Service Agency rules:
+     * - No banned Takwin platform names
+     * - Arabic distance training phrased strictly as "تسجيلات في التكوين عن بعد"
+     * - Only verified public channels: WhatsApp 05.53.23.06.55, Email stscs.13@gmail.com, linktr.ee/stscs
+     */
+    const TRANSLATIONS = {
+      fr: {
+        nav_services: 'Services',
+        nav_subscriptions: 'Abonnements',
+        nav_b2b: 'Institutions & B2B',
+        nav_contact: 'Contact',
+        cta_whatsapp_short: 'WhatsApp Direct',
+        hero_badge_loc: 'Chetouane, Tlemcen',
+        hero_title: 'Vos services numériques, académiques et techniques — en un seul endroit.',
+        hero_subtitle: 'Impression de qualité, inscriptions en ligne (universités, écoles & centres de formation professionnelle), design graphique, maintenance PC & smartphone, solutions web, coaching individuel et abonnements Gemini, Claude & Canva — en face de Belarbi Mansour, près de la Résidence Universitaire Chetouane.',
+        hero_cta_whatsapp: 'Contacter sur WhatsApp',
+        hero_cta_services: 'Découvrir nos services',
+        card_hub_label: 'Guichet Digital',
+        pill_hours_title: '7j/7',
+        pill_hours_desc: 'Ouvert tous les jours de 9h00 à 22h00',
+        pill_docs_title: 'Rigueur Officielle',
+        pill_docs_desc: 'Dossiers propres, complets et vérifiés',
+        pill_tech_title: 'PC & Smartphone',
+        pill_tech_desc: 'Diagnostic, réparation et optimisation',
+        pill_edu_title: 'Partenaire Éducatif',
+        pill_edu_desc: 'Confiance des enseignants tous cycles',
+        card_open_maps: 'Itinéraire Google Maps',
+        status_open: 'Ouvert maintenant • Jusqu’à 22h00',
+        status_closed: 'Fermé actuellement • Ouvre à 9h00',
+        services_kicker: 'Catalogue Complet',
+        services_title: 'Nos services à Chetouane & à distance',
+        filter_all: 'Tous (8)',
+        filter_academic: 'Étudiants & Admin',
+        filter_tech: 'Design, PC & Web',
+        filter_pro: 'Formation, Outils & B2B',
+        card_ask_wa: 'Demander via WhatsApp',
+        sub_kicker: 'Outils & Productivité',
+        sub_title: 'Abonnements Plateformes Premium',
+        sub_subtitle: 'Accédez facilement aux meilleurs outils d’intelligence artificielle et de création graphique — activation rapide sur place à Chetouane ou via WhatsApp.',
+        sub_gemini_desc: 'Recherche académique avancée, rédaction assistée, synthèse de documents et productivité quotidienne.',
+        sub_claude_desc: 'Analyse approfondie de mémoires, programmation, structuration de rapports et assistance rédactionnelle précise.',
+        sub_canva_desc: 'Présentations académiques, CV modernes, affiches et visuels professionnels avec modèles et ressources premium.',
+        sub_cta: 'Demander sur WhatsApp',
+        b2b_kicker: 'Enseignants, Centres & Institutions',
+        b2b_title: 'Un partenaire fiable pour les enseignants et établissements de Tlemcen',
+        b2b_desc: 'Nous accompagnons au quotidien les enseignants et éducateurs de la ville à travers tous les cycles scolaires et universitaires. Chaque démarche et document administratif est traité avec une rigueur formelle digne des standards officiels.',
+        b2b_p1_title: 'Soutien gratuit pour vos événements & activités',
+        b2b_p1_desc: 'Pour nos centres et institutions partenaires : accompagnement gratuit dans l’organisation d’événements et activités grâce à nos outils de design, d’impression et de communication digitale.',
+        b2b_p2_title: 'Coaching individuel bureautique & accueil client',
+        b2b_p2_desc: 'Formation personnalisée 1-à-1 sur Word, Excel, PowerPoint et compétences numériques essentielles, ainsi qu’une formation pratique sur le service client et la gestion professionnelle des usagers.',
+        b2b_p3_title: 'Dossiers administratifs conformes et soignés',
+        b2b_p3_desc: 'Inscriptions en ligne auprès des universités, écoles et centres/instituts de formation professionnelle, confirmation des vœux, orientation des spécialités et impression complète des dossiers.',
+        steps_kicker: 'Simple & Rapide',
+        steps_title: 'Comment ça marche ?',
+        step1_title: 'Écrivez sur WhatsApp ou passez nous voir',
+        step1_desc: 'Contactez-nous au 05.53.23.06.55 ou rendez-vous directement à Chetouane, en face de Belarbi Mansour.',
+        step2_title: 'Envoyez vos fichiers ou votre besoin',
+        step2_desc: 'Partagez vos documents à imprimer, informations d’inscription, appareil à réparer ou cahier des charges.',
+        step3_title: 'Récupérez un résultat propre et prêt',
+        step3_desc: 'Retrait rapide sur place ou livraison numérique, tous les jours de 9h00 à 22h00.',
+        b2b_email_cta: 'Envoyer un email professionnel',
+        contact_kicker: 'Contact & Localisation',
+        contact_title: 'Parlons de votre demande',
+        form_title: 'Demande Rapide',
+        form_subtitle: 'Choisissez votre service et envoyez votre message directement sur notre WhatsApp professionnel ou par email.',
+        form_label_service: 'Service souhaité',
+        form_label_name: 'Votre nom (optionnel)',
+        form_label_notes: 'Détails de la demande',
+        form_placeholder_name: 'Ex : Amine / Centre de formation...',
+        form_placeholder_notes: 'Ex : Impression mémoire + reliure, inscription en ligne, réparation PC...',
+        form_preview_label: 'Aperçu du message',
+        form_btn_wa: 'Envoyer sur WhatsApp',
+        form_btn_email: 'Envoyer par Email',
+        info_title: 'Coordonnées Officielles',
+        info_hours: 'Ouvert tous les jours (Lun–Dim) • 9h00 – 22h00',
+        label_all_links: 'Tous nos liens',
+        btn_copy: 'Copier',
+        btn_open: 'Ouvrir',
+        loc_label: 'Notre Adresse',
+        loc_address: 'Chetouane, Tlemcen — en face de Belarbi Mansour, près de la Résidence Universitaire Chetouane',
+        loc_btn_maps: 'Ouvrir dans Google Maps',
+        footer_tagline: 'Services numériques, académiques, administratifs et techniques à Chetouane, Tlemcen — ouvert 7j/7 de 9h00 à 22h00.',
+        footer_nav: 'Navigation',
+        footer_channels: 'Canaux Actifs',
+        footer_loc: 'Chetouane, Tlemcen • En face de Belarbi Mansour (WPC2+6R5)',
+        float_wa: 'WhatsApp',
+        toast_copied: 'Copié dans le presse-papiers !',
+        msg_greeting: 'Bonjour Cyber Service Agency (sagency.ink),',
+        msg_service_prefix: 'Service demandé :',
+        msg_name_prefix: 'Nom :',
+        msg_notes_prefix: 'Détails :'
+      },
+
+      ar: {
+        nav_services: 'الخدمات',
+        nav_subscriptions: 'الاشتراكات',
+        nav_b2b: 'المؤسسات والأساتذة',
+        nav_contact: 'اتصل بنا',
+        cta_whatsapp_short: 'واتساب مباشر',
+        hero_badge_loc: 'شتوان، تلمسان',
+        hero_title: 'خدماتكم الرقمية، الأكاديمية والتقنية — بدقة واحترافية في مكان واحد.',
+        hero_subtitle: 'طباعة الوثائق والمذكرات، التسجيلات الإلكترونية (الجامعات، المدارس، مراكز ومعاهد التكوين المهني)، التصميم الجرافيكي، صيانة الحاسوب والهواتف، تطوير المواقع، التدريب الفردي واشتراكات Gemini وClaude وCanva — شتوان، مقابل بلعربي منصور، بالقرب من الإقامة الجامعية شتوان.',
+        hero_cta_whatsapp: 'راسلنا الآن عبر واتساب',
+        hero_cta_services: 'تصفح جميع الخدمات',
+        card_hub_label: 'الشباك الرقمي',
+        pill_hours_title: '7/7 يومياً',
+        pill_hours_desc: 'مفتوح يومياً من 9:00 صباحاً إلى 10:00 مساءً',
+        pill_docs_title: 'دقة رسمية',
+        pill_docs_desc: 'ملفات منظمة ومضبوطة بمعايير إدارية رسمية',
+        pill_tech_title: 'حاسوب وهواتف',
+        pill_tech_desc: 'تشخيص، صيانة شاملة وتحسين الأداء',
+        pill_edu_title: 'شريك للأساتذة',
+        pill_edu_desc: 'ثقة الأساتذة والمربين عبر جميع الأطوار',
+        card_open_maps: 'الموقع على خرائط Google',
+        status_open: 'مفتوح الآن • حتى 10:00 مساءً',
+        status_closed: 'مغلق حالياً • يفتح على 9:00 صباحاً',
+        services_kicker: 'دليل الخدمات الشامل',
+        services_title: 'خدماتنا في شتوان وعن بُعد',
+        filter_all: 'الكل (8)',
+        filter_academic: 'الطلبة والإدارية',
+        filter_tech: 'التصميم، الصيانة والويب',
+        filter_pro: 'التدريب، الاشتراكات والمؤسسات',
+        card_ask_wa: 'اطلب عبر واتساب',
+        sub_kicker: 'أدوات الإنتاجية والذكاء الاصطناعي',
+        sub_title: 'اشتراكات المنصات الاحترافية',
+        sub_subtitle: 'استفد من أقوى منصات الذكاء الاصطناعي والتصميم الجرافيكي — تفعيل سريع بمقرنا في شتوان أو عبر واتساب.',
+        sub_gemini_desc: 'دعم البحث الأكاديمي، تلخيص المراجع، التحرير الاحترافي وتسريع المهام اليومية.',
+        sub_claude_desc: 'تحليل المذكرات والتقارير، المساعدة البرمجية وصياغة النصوص والمستندات بدقة عالية.',
+        sub_canva_desc: 'تصميم العروض التقديمية، السير الذاتية والملصقات الاحترافية بقوالب وموارد متكاملة.',
+        sub_cta: 'اطلب الاشتراك عبر واتساب',
+        b2b_kicker: 'الأساتذة، المراكز والمؤسسات',
+        b2b_title: 'شريك موثوق للأساتذة والمؤسسات التربوية والتكوينية في تلمسان',
+        b2b_desc: 'نرافق الأساتذة والمربين عبر مختلف الأطوار التعليمية في المدينة، ونحرص على إعداد جميع الوثائق والإجراءات الإدارية بنظام ودقة تضاهي الوثائق الرسمية.',
+        b2b_p1_title: 'مرافقة مجانية لتنظيم الفعاليات والأنشطة',
+        b2b_p1_desc: 'للمراكز والمؤسسات الشريكة: مساعدة مجانية في تنظيم الفعاليات والأنشطة عبر تسخير أدواتنا في التصميم، الطباعة والحلول الرقمية.',
+        b2b_p2_title: 'تدريب فردي في الإعلام الآلي وخدمة الزبائن',
+        b2b_p2_desc: 'مرافقة فردية متخصصة في برامج Office (Word وExcel وPowerPoint) والمهارات الرقمية الأساسية، بالإضافة إلى تدريب عملي على فن التعامل الاحترافي مع الزبائن.',
+        b2b_p3_title: 'ملفات وإجراءات إدارية متكاملة',
+        b2b_p3_desc: 'التسجيلات عبر الإنترنت في الجامعات والمدارس ومراكز ومعاهد التكوين المهني، تأكيد الرغبات، المساعدة في اختيار التخصص، تحميل وطباعة الاستمارة والملف، وتسجيلات في التكوين عن بعد.',
+        steps_kicker: 'بسيط وسريع',
+        steps_title: 'كيف تطلب خدمتك؟',
+        step1_title: 'راسلنا على واتساب أو تفضل بزيارتنا',
+        step1_desc: 'تواصل معنا عبر الرقم 05.53.23.06.55 أو زُر مقرنا في شتوان، مقابل بلعربي منصور.',
+        step2_title: 'أرسل ملفاتك أو تفاصيل طلبك',
+        step2_desc: 'شاركنا الوثائق للطباعة، بيانات التسجيل، جهازك للصيانة أو تفاصيل مشروعك.',
+        step3_title: 'استلم عملك جاهزاً ومتقناً',
+        step3_desc: 'استلام سريع في المقر أو إرسال رقمي مباشر، يومياً من 9:00 صباحاً إلى 10:00 مساءً.',
+        b2b_email_cta: 'راسلنا عبر البريد الإلكتروني',
+        contact_kicker: 'التواصل والموقع',
+        contact_title: 'ابدأ طلبك الآن',
+        form_title: 'طلب خدمة سريع',
+        form_subtitle: 'اختر الخدمة المطلوبة وأرسل رسالتك مباشرة عبر واتساب العمل أو البريد الإلكتروني.',
+        form_label_service: 'الخدمة المطلوبة',
+        form_label_name: 'الاسم (اختياري)',
+        form_label_notes: 'تفاصيل إضافية',
+        form_placeholder_name: 'مثال: أمين / أستاذ / مركز...',
+        form_placeholder_notes: 'مثال: طباعة وتغليف مذكرة، تسجيل إلكتروني، صيانة حاسوب...',
+        form_preview_label: 'معاينة الرسالة',
+        form_btn_wa: 'إرسال عبر واتساب',
+        form_btn_email: 'إرسال عبر الإيميل',
+        info_title: 'بيانات التواصل الرسمية',
+        info_hours: 'مفتوح يومياً (الإثنين–الأحد) • 9:00 صباحاً – 10:00 مساءً',
+        label_all_links: 'جميع الروابط',
+        btn_copy: 'نسخ',
+        btn_open: 'فتح',
+        loc_label: 'عنوان المقر',
+        loc_address: 'شتوان، مقابل بلعربي منصور، بالقرب من الإقامة الجامعية شتوان، تلمسان',
+        loc_btn_maps: 'افتح الموقع في خرائط Google',
+        footer_tagline: 'خدمات رقمية، أكاديمية، إدارية وتقنية في شتوان، تلمسان — مفتوح يومياً من 9:00 صباحاً إلى 10:00 مساءً.',
+        footer_nav: 'روابط سريعة',
+        footer_channels: 'قنوات التواصل الرسمية',
+        footer_loc: 'شتوان، تلمسان • مقابل بلعربي منصور (WPC2+6R5)',
+        float_wa: 'واتساب',
+        toast_copied: 'تم النسخ بنجاح!',
+        msg_greeting: 'السلام عليكم Cyber Service Agency (sagency.ink)،',
+        msg_service_prefix: 'الخدمة المطلوبة:',
+        msg_name_prefix: 'الاسم:',
+        msg_notes_prefix: 'التفاصيل:'
+      },
+
+      en: {
+        nav_services: 'Services',
+        nav_subscriptions: 'Subscriptions',
+        nav_b2b: 'Institutions & B2B',
+        nav_contact: 'Contact',
+        cta_whatsapp_short: 'Direct WhatsApp',
+        hero_badge_loc: 'Chetouane, Tlemcen',
+        hero_title: 'Your digital, academic & technical services — built for speed and precision.',
+        hero_subtitle: 'High-quality printing, official online registrations (universities, schools & vocational training centers), graphic design, PC & smartphone repair, web solutions, 1-on-1 coaching, and Gemini, Claude & Canva subscriptions — opposite Belarbi Mansour, near Résidence Universitaire Chetouane.',
+        hero_cta_whatsapp: 'Message on WhatsApp',
+        hero_cta_services: 'Explore Services',
+        card_hub_label: 'Digital Hub',
+        pill_hours_title: 'Open 7 Days',
+        pill_hours_desc: 'Open daily from 9:00 AM to 10:00 PM',
+        pill_docs_title: 'Official-Grade',
+        pill_docs_desc: 'Clean, formal, verified paperwork',
+        pill_tech_title: 'PC & Smartphone',
+        pill_tech_desc: 'Diagnostics, repair & optimization',
+        pill_edu_title: 'Educator Partner',
+        pill_edu_desc: 'Trusted by teachers across all levels',
+        card_open_maps: 'Get Directions on Google Maps',
+        status_open: 'Open Now • Until 10:00 PM',
+        status_closed: 'Closed Now • Opens at 9:00 AM',
+        services_kicker: 'Complete Service Catalog',
+        services_title: 'Our services in Chetouane & online',
+        filter_all: 'All (8)',
+        filter_academic: 'Students & Admin',
+        filter_tech: 'Design, PC & Web',
+        filter_pro: 'Coaching, Tools & B2B',
+        card_ask_wa: 'Request on WhatsApp',
+        sub_kicker: 'AI & Creative Productivity',
+        sub_title: 'Premium Platform Subscriptions',
+        sub_subtitle: 'Fast, reliable access to leading AI and graphic design tools — activated directly in Chetouane or remotely via WhatsApp.',
+        sub_gemini_desc: 'Advanced academic research, assisted writing, document synthesis, and everyday productivity.',
+        sub_claude_desc: 'Deep thesis analysis, coding assistance, structured reporting, and precise drafting.',
+        sub_canva_desc: 'Modern CVs, academic slides, posters, and brand graphics with full premium templates.',
+        sub_cta: 'Request on WhatsApp',
+        b2b_kicker: 'Teachers, Centers & Institutions',
+        b2b_title: 'A reliable partner for educators and institutions across Tlemcen',
+        b2b_desc: 'We work alongside teachers and educators across every educational level in the city. Every administrative file and procedure is executed cleanly and formally to official government-grade standards.',
+        b2b_p1_title: 'Free event & activity organization support',
+        b2b_p1_desc: 'For partner centers and institutions: free assistance organizing events and activities using our design, printing, and digital workflow tools.',
+        b2b_p2_title: '1-on-1 Office coaching & customer service training',
+        b2b_p2_desc: 'Individual coaching in Word, Excel, PowerPoint, and essential digital skills, plus practical training on customer service and professional client handling.',
+        b2b_p3_title: 'Clean, complete administrative dossiers',
+        b2b_p3_desc: 'Online registrations for universities, schools, and vocational training centers & institutes, preference confirmation, specialty guidance, and complete form printing.',
+        steps_kicker: 'Fast & Direct',
+        steps_title: 'How it works',
+        step1_title: 'Message on WhatsApp or walk in',
+        step1_desc: 'Reach us at 05.53.23.06.55 or visit directly in Chetouane, opposite Belarbi Mansour.',
+        step2_title: 'Share your files, form details, or device',
+        step2_desc: 'Send print files, online registration details, devices needing maintenance, or your project brief.',
+        step3_title: 'Get clean, ready-to-use delivery',
+        step3_desc: 'Fast in-store pickup or digital delivery, open every single day from 9:00 AM to 10:00 PM.',
+        b2b_email_cta: 'Send a Professional Email',
+        contact_kicker: 'Contact & Location',
+        contact_title: 'Start your request',
+        form_title: 'Quick Inquiry Builder',
+        form_subtitle: 'Select a service and send your request straight to our business WhatsApp or email.',
+        form_label_service: 'Select Service',
+        form_label_name: 'Your Name (optional)',
+        form_label_notes: 'Request Details',
+        form_placeholder_name: 'e.g., Amine / School Director...',
+        form_placeholder_notes: 'e.g., Color thesis printing & binding, online registration, PC repair...',
+        form_preview_label: 'Message Preview',
+        form_btn_wa: 'Send via WhatsApp',
+        form_btn_email: 'Send via Email',
+        info_title: 'Verified Contact Details',
+        info_hours: 'Open Daily (Mon–Sun) • 9:00 AM – 10:00 PM',
+        label_all_links: 'All Official Links',
+        btn_copy: 'Copy',
+        btn_open: 'Open',
+        loc_label: 'Our Location',
+        loc_address: 'Chetouane, Tlemcen — opposite Belarbi Mansour, near Résidence Universitaire Chetouane',
+        loc_btn_maps: 'Open in Google Maps',
+        footer_tagline: 'Digital, academic, administrative & technical services in Chetouane, Tlemcen — open daily 9:00 AM – 10:00 PM.',
+        footer_nav: 'Quick Links',
+        footer_channels: 'Active Channels',
+        footer_loc: 'Chetouane, Tlemcen • Opposite Belarbi Mansour (WPC2+6R5)',
+        float_wa: 'WhatsApp',
+        toast_copied: 'Copied to clipboard!',
+        msg_greeting: 'Hello Cyber Service Agency (sagency.ink),',
+        msg_service_prefix: 'Requested service:',
+        msg_name_prefix: 'Name:',
+        msg_notes_prefix: 'Details:'
+      }
+    };
+
+    /**
+     * Complete 8-Service Catalog with inline SVG icons and trilingual items
+     */
+    const SERVICES = [
+      {
+        id: 'printing',
+        category: 'academic',
+        icon: '<path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/>',
+        badge: { fr: 'Académique & Bureau', ar: 'أكاديمي وإداري', en: 'Academic & Office' },
+        title: { fr: 'Impression & Documents', ar: 'الطباعة والوثائق', en: 'Printing & Documents' },
+        items: {
+          fr: [
+            'Impression couleur et noir & blanc (académique et bureau)',
+            'Mise en page et reliure de mémoires et recherches',
+            'Conception de CV professionnels',
+            'Création de présentations PowerPoint soignées'
+          ],
+          ar: [
+            'طباعة ملونة وبالأبيض والأسود (أكاديمية ومكتبية)',
+            'تنسيق وتغليف المذكرات والبحوث الجامعية',
+            'تصميم السيرة الذاتية الاحترافية (CV)',
+            'إعداد وتصميم عروض PowerPoint التقديمية'
+          ],
+          en: [
+            'Color & black-and-white academic and office printing',
+            'Thesis and research formatting & binding',
+            'Professional CV design',
+            'Custom PowerPoint presentation design'
+          ]
+        }
+      },
+      {
+        id: 'eservices',
+        category: 'academic',
+        icon: '<path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>',
+        badge: { fr: 'Démarches en Ligne', ar: 'إجراءات إلكترونية', en: 'Online Procedures' },
+        title: { fr: 'E-Services & Administratif', ar: 'الخدمات الإلكترونية والإدارية', en: 'E-Services & Administrative' },
+        items: {
+          fr: [
+            'Inscriptions en ligne : universités, écoles, centres et instituts de formation professionnelle',
+            'Inscription initiale, confirmation des vœux et aide au choix de spécialité',
+            'Téléchargement et impression des formulaires et dossiers complets',
+            'Inscriptions aux formations à distance'
+          ],
+          ar: [
+            'التسجيلات عبر الإنترنت في الجامعات، المدارس، ومراكز ومعاهد التكوين المهني',
+            'التسجيل الأولي وتأكيد الرغبات والمساعدة في اختيار التخصص',
+            'تحميل وطباعة الاستمارة وتجهيز الملف الكامل',
+            'تسجيلات في التكوين عن بعد'
+          ],
+          en: [
+            'Online university, school & vocational training center registrations',
+            'Initial registration, preference confirmation & specialty guidance',
+            'Downloading and printing forms and complete dossiers',
+            'Distance training online registrations'
+          ]
+        }
+      },
+      {
+        id: 'design',
+        category: 'tech',
+        icon: '<path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/>',
+        badge: { fr: 'Identité Visuelle', ar: 'الهوية البصرية', en: 'Visual Identity' },
+        title: { fr: 'Design Graphique', ar: 'التصميم الجرافيكي', en: 'Graphic Design' },
+        items: {
+          fr: [
+            'Création de logos et identités visuelles complètes',
+            'Conception d’affiches et flyers prêts à l’impression',
+            'Visuels percutants pour les réseaux sociaux',
+            'Supports visuels académiques et promotionnels'
+          ],
+          ar: [
+            'تصميم الشعارات والهوية البصرية المتكاملة',
+            'تصميم الملصقات والمطويات الجاهزة للطباعة',
+            'تصاميم جذابة لمنصات التواصل الاجتماعي',
+            'مواد بصرية ترويجية ومؤسساتية احترافية'
+          ],
+          en: [
+            'Logos and full brand identity design',
+            'Print-ready posters, flyers, and signage',
+            'Scroll-stopping social media visuals',
+            'Academic and promotional graphic assets'
+          ]
+        }
+      },
+      {
+        id: 'maintenance',
+        category: 'tech',
+        icon: '<path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>',
+        badge: { fr: 'Support Technique', ar: 'الدعم التقني', en: 'Tech Support' },
+        title: { fr: 'Maintenance PC & Smartphone', ar: 'صيانة الحاسوب والهواتف', en: 'PC & Smartphone Maintenance' },
+        items: {
+          fr: [
+            'Formatage, installation systèmes et pilotes',
+            'Diagnostic complet et dépannage logiciel/matériel',
+            'Optimisation des performances et nettoyage système',
+            'Prise en charge technique complète PC et téléphones'
+          ],
+          ar: [
+            'فرمتة وتنصيب الأنظمة والبرامج الأساسية',
+            'تشخيص دقيق وإصلاح الأعطال البرمجية والعتادية',
+            'تسريع وتحسين أداء الحواسيب والهواتف',
+            'دعم تقني شامل لكل ما يتعلق بالحاسوب والهاتف'
+          ],
+          en: [
+            'Formatting, OS installation & essential software setup',
+            'Full diagnostics, software & hardware repair',
+            'Performance optimization and troubleshooting',
+            'Complete technical support for PCs and smartphones'
+          ]
+        }
+      },
+      {
+        id: 'web',
+        category: 'tech',
+        icon: '<path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9"/>',
+        badge: { fr: 'Développement', ar: 'تطوير الويب', en: 'Web & Digital' },
+        title: { fr: 'Solutions Web & Digitales', ar: 'الحلول الرقمية وتطوير المواقع', en: 'Web & Digital Solutions' },
+        items: {
+          fr: [
+            'Création de sites web vitrines et pages professionnelles',
+            'Développement d’outils numériques sur mesure',
+            'Mise en ligne rapide et design adaptatif mobile',
+            'Accompagnement technique pour votre présence web'
+          ],
+          ar: [
+            'إنشاء وتطوير مواقع إلكترونية احترافية ومتجاوبة',
+            'تطوير أدوات وحلول رقمية مخصصة للأعمال',
+            'تصميم عصري متوافق مع الهواتف والحواسيب',
+            'مرافقة تقنية لتطوير حضورك الرقمي'
+          ],
+          en: [
+            'Modern business websites and landing pages',
+            'Custom digital tools and workflow utilities',
+            'Mobile-first responsive performance',
+            'Technical guidance for your online presence'
+          ]
+        }
+      },
+      {
+        id: 'coaching',
+        category: 'pro',
+        icon: '<path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5z"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"/>',
+        badge: { fr: 'Formation 1-à-1', ar: 'تدريب فردي', en: '1-on-1 Training' },
+        title: { fr: 'Coaching & Formation Individuelle', ar: 'التدريب والمرافقة الفردية', en: 'One-on-One Coaching' },
+        items: {
+          fr: [
+            'Coaching individuel Word, Excel et PowerPoint',
+            'Maîtrise des compétences numériques essentielles',
+            'Formation pratique en service client et relation client',
+            'Sessions adaptées au rythme de chaque apprenant'
+          ],
+          ar: [
+            'مرافقة فردية في برامج Word وExcel وPowerPoint',
+            'إتقان المهارات الرقمية الأساسية للعمل والدراسة',
+            'تدريب عملي في خدمة الزبائن والتعامل الاحترافي مع العملاء',
+            'حصص مخصصة تناسب مستوى ووتيرة كل متدرب'
+          ],
+          en: [
+            'Individual coaching in Word, Excel, and PowerPoint',
+            'Essential practical digital skills mastery',
+            'Hands-on customer service & client handling training',
+            'Personalized pace tailored to your goals'
+          ]
+        }
+      },
+      {
+        id: 'subscriptions',
+        category: 'pro',
+        icon: '<path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/>',
+        badge: { fr: 'Accès Premium', ar: 'منصات عالمية', en: 'Premium Access' },
+        title: { fr: 'Abonnements Plateformes Premium', ar: 'اشتراكات المنصات الاحترافية', en: 'Premium Platform Subscriptions' },
+        items: {
+          fr: [
+            'Accès et abonnements à Gemini',
+            'Accès et abonnements à Claude',
+            'Accès et abonnements à Canva',
+            'Activation assistée sur place ou via WhatsApp'
+          ],
+          ar: [
+            'توفير اشتراكات وحسابات منصة Gemini',
+            'توفير اشتراكات وحسابات منصة Claude',
+            'توفير اشتراكات وحسابات منصة Canva',
+            'تفعيل سريع ومساعدة مباشرة في المقر أو عبر واتساب'
+          ],
+          en: [
+            'Assisted subscriptions and access to Gemini',
+            'Assisted subscriptions and access to Claude',
+            'Assisted subscriptions and access to Canva',
+            'Fast activation in Chetouane or via WhatsApp'
+          ]
+        }
+      },
+      {
+        id: 'b2b',
+        category: 'pro',
+        icon: '<path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/>',
+        badge: { fr: 'Institutions & B2B', ar: 'المؤسسات والفعاليات', en: 'B2B & Events' },
+        title: { fr: 'Réseaux Sociaux & Événements B2B', ar: 'التسيير الرقمي ودعم الفعاليات', en: 'Social Media & Free Event Support' },
+        items: {
+          fr: [
+            'Gestion des réseaux sociaux et développement digital',
+            'Aide gratuite à l’organisation d’événements pour nos centres partenaires',
+            'Création des supports imprimés et digitaux d’activités',
+            'Accompagnement dédié aux enseignants et établissements'
+          ],
+          ar: [
+            'إدارة صفحات التواصل الاجتماعي وتطوير الحضور الرقمي',
+            'مساعدة مجانية في تنظيم الفعاليات والأنشطة للمراكز والمؤسسات الشريكة',
+            'تجهيز تصاميم ومطبوعات وأدوات الفعاليات الرقمية',
+            'مرافقة مستمرة للأساتذة والمؤسسات التربوية والتكوينية'
+          ],
+          en: [
+            'Social media management and digital presence growth',
+            'Free assistance organizing events for partner centers & institutions',
+            'End-to-end design, printing, and digital event tools',
+            'Dedicated support for educators and institutions'
+          ]
+        }
+      }
+    ];
+
+    let currentLang = 'fr';
+    let currentFilter = 'all';
+    let toastTimer = null;
+
+    /**
+     * Switch active language (FR / AR / EN), update RTL direction, and re-render dynamic views.
+     */
+    function setLanguage(lang) {
+      try {
+        if (!TRANSLATIONS[lang]) return;
+        currentLang = lang;
+        const html = document.documentElement;
+        html.lang = lang;
+        html.dir = lang === 'ar' ? 'rtl' : 'ltr';
+
+        // Reposition floating WhatsApp button for RTL vs LTR ergonomics
+        const floatBtn = document.getElementById('floatingWaBtn');
+        if (floatBtn) {
+          if (lang === 'ar') {
+            floatBtn.classList.remove('right-5');
+            floatBtn.classList.add('left-5');
+          } else {
+            floatBtn.classList.remove('left-5');
+            floatBtn.classList.add('right-5');
+          }
+        }
+
+        // Update active language button styles
+        document.querySelectorAll('[data-lang-btn]').forEach((btn) => {
+          const isActive = btn.getAttribute('data-lang-btn') === lang;
+          btn.className = isActive
+            ? 'lang-btn px-2.5 py-1.5 rounded-lg text-xs font-bold bg-brandOrange text-white transition-colors cursor-pointer'
+            : 'lang-btn px-2.5 py-1.5 rounded-lg text-xs font-bold text-gray-300 hover:text-white transition-colors cursor-pointer';
+        });
+
+        // Update all static data-i18n nodes
+        const dict = TRANSLATIONS[lang];
+        document.querySelectorAll('[data-i18n]').forEach((el) => {
+          const key = el.getAttribute('data-i18n');
+          if (dict[key]) {
+            el.textContent = dict[key];
+          }
+        });
+
+        // Update input placeholders
+        const nameInput = document.getElementById('reqName');
+        const notesInput = document.getElementById('reqNotes');
+        if (nameInput) nameInput.placeholder = dict.form_placeholder_name;
+        if (notesInput) notesInput.placeholder = dict.form_placeholder_notes;
+
+        // Re-render services, dropdown, live status, and message preview
+        renderServices();
+        populateServiceDropdown();
+        updateLiveStatus();
+        updatePreview();
+      } catch (err) {
+        console.error('Language switch error:', err);
+      }
+    }
+
+    /**
+     * Filter and render the 8 modular service cards cleanly.
+     */
+    function filterServices(category) {
+      currentFilter = category;
+      renderServices();
+    }
+
+    function renderServices() {
+      const grid = document.getElementById('servicesGrid');
+      if (!grid) return;
+
+      // Update filter tab button styling
+      document.querySelectorAll('.filter-btn').forEach((btn) => {
+        const isSelected = btn.getAttribute('data-filter') === currentFilter;
+        btn.className = isSelected
+          ? 'filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-charcoal text-white shadow-sm transition-colors cursor-pointer'
+          : 'filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-white text-charcoal border border-offWhite-border hover:border-brandOrange transition-colors cursor-pointer';
+      });
+
+      const dict = TRANSLATIONS[currentLang];
+      const filtered = currentFilter === 'all'
+        ? SERVICES
+        : SERVICES.filter((s) => s.category === currentFilter);
+
+      grid.innerHTML = filtered.map((service) => {
+        const title = service.title[currentLang];
+        const badge = service.badge[currentLang];
+        const bullets = service.items[currentLang]
+          .map((item) => `
+            <li class="flex items-start gap-2.5 text-sm text-gray-600 leading-relaxed">
+              <span class="w-1.5 h-1.5 rounded-full bg-brandOrange mt-2 shrink-0"></span>
+              <span>${item}</span>
+            </li>
+          `)
+          .join('');
+
+        return `
+          <article class="service-card bg-white border border-offWhite-border rounded-2xl p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-3 mb-5">
+                <div class="w-12 h-12 rounded-xl bg-charcoal text-brandOrange flex items-center justify-center shrink-0">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                    ${service.icon}
+                  </svg>
+                </div>
+                <span class="text-[11px] font-bold uppercase tracking-wider text-brandOrange bg-brandOrange/10 px-3 py-1 rounded-full">
+                  ${badge}
+                </span>
+              </div>
+              <h3 class="font-display font-bold text-lg text-charcoal mb-3">${title}</h3>
+              <ul class="space-y-2 mb-6">
+                ${bullets}
+              </ul>
+            </div>
+            <div class="pt-4 border-t border-offWhite-border">
+              <button type="button" onclick="openServiceWhatsApp('${title.replace(/'/g, "\\'")}')"
+                      class="inline-flex items-center gap-2 text-xs font-bold text-charcoal hover:text-brandOrange transition-colors cursor-pointer">
+                <span>${dict.card_ask_wa}</span>
+                <svg class="w-3.5 h-3.5 rtl:rotate-180" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+                </svg>
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    /**
+     * Populate the quick inquiry dropdown with service names in the active language.
+     */
+    function populateServiceDropdown() {
+      const select = document.getElementById('reqService');
+      if (!select) return;
+      const previousIndex = select.selectedIndex >= 0 ? select.selectedIndex : 0;
+
+      select.innerHTML = SERVICES.map((s) => {
+        const label = s.title[currentLang];
+        return `<option value="${label}">${label}</option>`;
+      }).join('');
+
+      if (previousIndex < select.options.length) {
+        select.selectedIndex = previousIndex;
+      }
+    }
+
+    /**
+     * Build formatted WhatsApp / Email inquiry text and update live preview.
+     */
+    function buildInquiryMessage() {
+      const dict = TRANSLATIONS[currentLang];
+      const service = document.getElementById('reqService')?.value || SERVICES[0].title[currentLang];
+      const name = (document.getElementById('reqName')?.value || '').trim();
+      const notes = (document.getElementById('reqNotes')?.value || '').trim();
+
+      const lines = [dict.msg_greeting, `${dict.msg_service_prefix} ${service}`];
+      if (name) lines.push(`${dict.msg_name_prefix} ${name}`);
+      if (notes) lines.push(`${dict.msg_notes_prefix} ${notes}`);
+      return lines.join('\n');
+    }
+
+    function updatePreview() {
+      const preview = document.getElementById('messagePreview');
+      if (preview) {
+        preview.textContent = buildInquiryMessage();
+      }
+    }
+
+    /**
+     * Launch verified Business WhatsApp (05.53.23.06.55) with pre-filled message.
+     */
+    function submitWhatsAppForm(event) {
+      event.preventDefault();
+      const text = encodeURIComponent(buildInquiryMessage());
+      window.open(`https://wa.me/213553230655?text=${text}`, '_blank', 'noopener,noreferrer');
+    }
+
+    function openServiceWhatsApp(serviceName) {
+      const dict = TRANSLATIONS[currentLang];
+      const message = `${dict.msg_greeting}\n${dict.msg_service_prefix} ${serviceName}`;
+      window.open(`https://wa.me/213553230655?text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer');
+    }
+
+    /**
+     * Launch verified Business Email (stscs.13@gmail.com) with pre-filled subject and body.
+     */
+    function sendEmailForm() {
+      const service = document.getElementById('reqService')?.value || 'Cyber Service Agency';
+      const subject = encodeURIComponent(`Demande sagency.ink — ${service}`);
+      const body = encodeURIComponent(buildInquiryMessage());
+      window.location.href = `mailto:stscs.13@gmail.com?subject=${subject}&body=${body}`;
+    }
+
+    /**
+     * Compute live open status in Algeria timezone (Africa/Algiers, UTC+1)
+     * Opening hours: Daily 09:00 – 22:00 (Monday–Sunday)
+     */
+    function updateLiveStatus() {
+      try {
+        const now = new Date();
+        // Extract current hour in Africa/Algiers (UTC+1)
+        const algiersHourStr = new Intl.DateTimeFormat('en-GB', {
+          timeZone: 'Africa/Algiers',
+          hour: '2-digit',
+          hour12: false
+        }).format(now);
+        const hour = parseInt(algiersHourStr, 10);
+        const isOpen = hour >= 9 && hour < 22;
+
+        const dot = document.getElementById('liveStatusDot');
+        const label = document.getElementById('liveStatusText');
+        const dict = TRANSLATIONS[currentLang];
+
+        if (dot && label) {
+          dot.className = isOpen
+            ? 'w-2.5 h-2.5 rounded-full bg-emerald-400'
+            : 'w-2.5 h-2.5 rounded-full bg-amber-400';
+          label.textContent = isOpen ? dict.status_open : dict.status_closed;
+        }
+      } catch (err) {
+        // Fallback if Intl timezone is restricted
+        const label = document.getElementById('liveStatusText');
+        if (label) label.textContent = '7j/7 • 9h00 – 22h00';
+      }
+    }
+
+    /**
+     * Copy text reliably inside sandboxed iframes using document.execCommand('copy')
+     * and show custom toast notification (no alert()).
+     */
+    function copyText(value) {
+      try {
+        const tempInput = document.createElement('textarea');
+        tempInput.value = value;
+        tempInput.setAttribute('readonly', '');
+        tempInput.style.position = 'fixed';
+        tempInput.style.opacity = '0';
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        document.execCommand('copy');
+        document.body.removeChild(tempInput);
+        showToast(`${TRANSLATIONS[currentLang].toast_copied} (${value})`);
+      } catch (err) {
+        showToast(value);
+      }
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      if (!toast) return;
+      toast.textContent = message;
+      toast.classList.remove('opacity-0', 'translate-y-2');
+      toast.classList.add('opacity-100', 'translate-y-0');
+
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove('opacity-100', 'translate-y-0');
+        toast.classList.add('opacity-0', 'translate-y-2');
+      }, 2400);
+    }
+
+    /**
+     * Mobile navigation drawer controls
+     */
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobileMenu');
+      const btn = document.getElementById('mobileMenuBtn');
+      const openIcon = document.getElementById('menuIconOpen');
+      const closeIcon = document.getElementById('menuIconClose');
+      if (!menu) return;
+
+      const isHidden = menu.classList.toggle('hidden');
+      if (btn) btn.setAttribute('aria-expanded', String(!isHidden));
+      if (openIcon && closeIcon) {
+        openIcon.classList.toggle('hidden', !isHidden);
+        closeIcon.classList.toggle('hidden', isHidden);
+      }
+    }
+
+    function closeMobileMenu() {
+      const menu = document.getElementById('mobileMenu');
+      const btn = document.getElementById('mobileMenuBtn');
+      const openIcon = document.getElementById('menuIconOpen');
+      const closeIcon = document.getElementById('menuIconClose');
+      if (menu && !menu.classList.contains('hidden')) {
+        menu.classList.add('hidden');
+        if (btn) btn.setAttribute('aria-expanded', 'false');
+        if (openIcon && closeIcon) {
+          openIcon.classList.remove('hidden');
+          closeIcon.classList.add('hidden');
+        }
+      }
+    }
+
+    // Initialize landing page on load
+    window.addEventListener('DOMContentLoaded', () => {
+      setLanguage('fr');
+      setInterval(updateLiveStatus, 60000);
+    });
+  </script>
+</body>
+</html>
